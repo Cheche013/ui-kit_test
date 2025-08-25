@@ -353,14 +353,18 @@ input[type="radio"], input[type="checkbox"] {
 /* ================================
    8) Cartes — images & variantes (règles ajoutées)
 ==================================*/
-/* Images avec hauteur fixe (stabilité) */
-.card--with-photo img,
-.card--overlay img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
+
+/* Cartes globales */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--gap-3);
+  min-height: 260px;   /* ✅ augmente la hauteur minimale */
+  display: flex;
+  flex-direction: column;
 }
+
 /* Carte horizontale : image colonne + contenu */
 .card--horizontal img {
   width: 140px;
@@ -368,3 +372,32 @@ input[type="radio"], input[type="checkbox"] {
   object-fit: cover;
   display: block;
 }
+
+/* Carte horizontale = style "profil" */
+.card--horizontal {
+  display: flex;
+  align-items: center;
+  padding: var(--gap-3);
+  gap: var(--gap-3);
+}
+
+/* Image carrée style portrait/avatar */
+.card--horizontal img {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;   /* carré doux */
+  object-fit: cover;     /* recadre proprement */
+  flex-shrink: 0;        /* ne se déforme pas */
+}
+
+/* Corps du profil */
+.card--horizontal .card-body {
+  flex: 1;
+  display: grid;
+  gap: .5rem;
+}
+
+
+
+
+
