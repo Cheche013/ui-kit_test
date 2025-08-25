@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Kit – Marketplace Cours de Cuisine</title>
+
+  <!-- Icônes -->
+  <script src="https://unpkg.com/phosphor-icons"></script>
+
+  <!-- Google Fonts : Playfair Display (titres) + Lato (texte) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS (à la racine) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>UI Kit — Cours de cuisine</h1>
+    <p class="lead">Univers méditerranéen : bordeaux, safran, crème — élégant & chaleureux.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 1) Couleurs -->
+    <section id="colors" class="grid cols-5">
+      <h2>Couleurs</h2>
+      <div class="swatch primary"><label>Primary #9A031E</label></div>
+      <div class="swatch secondary"><label>Secondary #F9C74F</label></div>
+      <div class="swatch dark"><label>Dark #3D0A1D</label></div>
+      <div class="swatch mlight"><label>Medium-light #FEC5BB</label></div>
+      <div class="swatch light"><label>Light #FFF5E6</label></div>
+
+      <div class="swatch" style="background:var(--warning)"><label>Warning #F9844A</label></div>
+      <div class="swatch" style="background:var(--danger)"><label>Danger #D00000</label></div>
+      <div class="swatch" style="background:var(--success)"><label>Success #90BE6D</label></div>
+      <div class="swatch" style="background:var(--info)"><label>Info #4D9DE0</label></div>
+    </section>
+
+    <!-- 2) Typographie -->
+    <section id="typography" class="grid">
+      <h2>Typographie</h2>
+      <div class="card">
+        <h1>Tagline — Cours de cuisine à la maison</h1>
+        <h2>Chefs du quartier, saveurs du soleil</h2>
+        <h3>Section / Sous-titre</h3>
+        <p>Texte de paragraphe : informations, descriptions, etc.</p>
+        <p class="lead">Paragraphe de mise en avant (lead) pour valoriser une info clé.</p>
+        <blockquote>“La cuisine, c’est l’enfance qui revient.”</blockquote>
+        <ul>
+          <li>Liste non ordonnée</li>
+          <li>Chaque item a un spacing court</li>
+        </ul>
+        <ol>
+          <li>Étape 1</li>
+          <li>Étape 2</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3) Boutons -->
+    <section id="buttons">
+      <h2>Boutons</h2>
+      <div class="card grid">
+        <h3>Boutons pleins</h3>
+        <div>
+          <button class="btn btn--primary">Primary</button>
+          <button class="btn btn--success">Success</button>
+          <button class="btn btn--danger">Danger</button>
+          <button class="btn btn--warning">Warning</button>
+          <button class="btn btn--info">Info</button>
+        </div>
+
+        <h3>Boutons outline</h3>
+        <div>
+          <button class="btn btn--primary btn--outline">Primary</button>
+          <button class="btn btn--success btn--outline">Success</button>
+          <button class="btn btn--danger btn--outline">Danger</button>
+          <button class="btn btn--warning btn--outline">Warning</button>
+          <button class="btn btn--info btn--outline">Info</button>
+        </div>
+
+        <h3>Tailles</h3>
+        <div>
+          <button class="btn btn--primary btn-sm">Petit</button>
+          <button class="btn btn--primary">Normal</button>
+          <button class="btn btn--primary btn-lg">Grand</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Iconographie -->
+    <section id="iconography">
+      <h2>Iconographie</h2>
+      <div class="card grid cols-5">
+        <i class="ph ph-shopping-cart icon icon-primary"></i>
+        <i class="ph ph-heart icon icon-danger"></i>
+        <i class="ph ph-calendar icon icon-info"></i>
+        <i class="ph ph-map-pin icon icon-secondary"></i>
+        <i class="ph ph-star icon icon-warning"></i>
+      </div>
+
+      <div class="card grid cols-5">
+        <i class="ph ph-clock icon icon-dark"></i>
+        <i class="ph ph-cooking-pot icon icon-success"></i>
+        <i class="ph ph-users icon icon-primary"></i>
+        <i class="ph ph-chat-circle-dots icon icon-info"></i>
+        <i class="ph ph-check-circle icon icon-success"></i>
+      </div>
+    </section>
+
+    <!-- 5) Form Inputs -->
+    <section id="forms">
+      <h2>Form Inputs</h2>
+      <div class="card">
+        <h3>Champs classiques</h3>
+        <div class="form-group">
+          <label for="name">Nom</label>
+          <input type="text" id="name" placeholder="Ex: Paul Bocuse" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" placeholder="Ex: chef@cuisine.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" placeholder="•••••••" />
+        </div>
+
+        <h3>Sélecteurs</h3>
+        <div class="form-group">
+          <label for="cuisine">Type de cuisine</label>
+          <select id="cuisine">
+            <option>Italienne</option>
+            <option>Japonaise</option>
+            <option>Méditerranéenne</option>
+            <option>Végétarienne</option>
+          </select>
+        </div>
+
+        <h3>Textarea</h3>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" placeholder="Décris ton cours..."></textarea>
+        </div>
+
+        <h3>Radios</h3>
+        <div class="form-group">
+          <label>Durée du cours</label>
+          <label><input type="radio" name="duration" value="1h"> 1h</label>
+          <label><input type="radio" name="duration" value="2h"> 2h</label>
+          <label><input type="radio" name="duration" value="3h"> 3h</label>
+        </div>
+
+        <h3>Checkboxes</h3>
+        <div class="form-group">
+          <label><input type="checkbox" checked> Ingrédients inclus</label><br>
+          <label><input type="checkbox"> Cours en ligne</label><br>
+          <label><input type="checkbox"> Niveau débutant</label>
+        </div>
+
+        <h3>États de validation</h3>
+        <div class="form-group">
+          <label for="valid">Succès</label>
+          <input type="text" id="valid" class="is-success" value="Champ validé" />
+        </div>
+        <div class="form-group">
+          <label for="error">Erreur</label>
+          <input type="text" id="error" class="is-danger" value="Champ invalide" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) List Group -->
+    <section id="lists">
+      <h2>List Group</h2>
+
+      <!-- Liste simple (résultats de recherche) -->
+      <div class="list-group list--divided list--search">
+        <div class="list-item is-hoverable" tabindex="0">
+          <img class="list-item__media" src="https://images.unsplash.com/photo-1543352634-8730cde56b49?q=80&w=600&auto=format&fit=crop" alt="Raviolis maison">
+          <div class="list-item__icon"><i class="ph ph-cooking-pot"></i></div>
+          <div class="list-item__body">
+            <div class="list-item__title">Raviolis maison à la ricotta</div>
+            <div class="list-item__subtitle">Avec <span class="highlight">pâte fraîche</span> et sauce tomate au basilic</div>
+          </div>
+          <div class="list-item__meta">
+            <span class="badge badge--warning">2h</span>
+            <strong>25€</strong>
+          </div>
+        </div>
+
+        <div class="list-item is-hoverable" tabindex="0">
+          <img class="list-item__media" src="https://images.unsplash.com/photo-1495546968767-f0573cca821e?q=80&w=600&auto=format&fit=crop" alt="Cours de mezze">
+          <div class="list-item__icon"><i class="ph ph-map-pin"></i></div>
+          <div class="list-item__body">
+            <div class="list-item__title">Mezze méditerranéens</div>
+            <div class="list-item__subtitle">Présentiel • Marseille</div>
+          </div>
+          <div class="list-item__meta">
+            <span class="badge badge--success">4.8 ★</span>
+            <strong>32€</strong>
+          </div>
+        </div>
+
+        <div class="list-item is-disabled simple">
+          <div class="list-item__body">
+            <div class="list-item__title">Atelier “Pains plats” — Complet</div>
+            <div class="list-item__subtitle">Nouvelle date bientôt</div>
+          </div>
+          <div class="list-item__meta">
+            <span class="badge badge--info">Alertes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste “inset” (catégories) -->
+      <div style="height:.75rem"></div>
+      <div class="list-group list--inset list--category">
+        <div class="list-item no-icon is-hoverable">
+          <img class="list-item__media" src="https://images.unsplash.com/photo-1514517220031-65e56f1e7a39?q=80&w=600&auto=format&fit=crop" alt="Pâtes">
+          <div class="list-item__body">
+            <div class="list-item__title">Pâtes & pizza</div>
+            <div class="list-item__subtitle">Farine, pétrissage, levée, laminoir</div>
+          </div>
+          <div class="list-item__meta">
+            <span class="badge badge--primary">+124 cours</span>
+          </div>
+        </div>
+
+        <div class="list-item no-icon is-hoverable">
+          <img class="list-item__media" src="https://images.unsplash.com/photo-1505575972945-270b4b09d182?q=80&w=600&auto=format&fit=crop" alt="Cuisine végétarienne">
+          <div class="list-item__body">
+            <div class="list-item__title">Végétarien</div>
+            <div class="list-item__subtitle">Mezze, bowls, cuisine du marché</div>
+          </div>
+          <div class="list-item__meta">
+            <span class="badge badge--success">Tendance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) Cartes -->
+    <section id="cards">
+      <h2>Cartes</h2>
+      <div class="grid cols-3">
+        <!-- 1) Carte simple -->
+        <article class="card card--simple">
+          <h3>Atelier “Pâtes fraîches”</h3>
+          <p>Apprends à préparer des tagliatelles maison comme en Italie, avec des sauces de saison.</p>
+          <div>
+            <span class="badge badge--primary">Débutant</span>
+            <span class="badge badge--success">4.8 ★</span>
+          </div>
+          <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+            <a href="#" class="btn btn--primary">Réserver</a>
+            <a href="#" class="btn btn--outline btn--primary">Détails</a>
+          </div>
+        </article>
+
+        <!-- 2) Carte avec photo en haut -->
+        <article class="card card--with-photo">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop" alt="Cours de tapas méditerranéens">
+          <div class="card-body">
+            <h3>Tapas méditerranéens</h3>
+            <p>Découvre 5 recettes soleil : patatas bravas, poivrons marinés, croquetas...</p>
+            <div class="list-item__meta">
+              <span class="badge badge--warning">2h</span>
+              <span class="badge badge--info">En présentiel</span>
+              <strong>29€</strong>
+            </div>
+            <a href="#" class="btn btn--primary btn-block">Réserver</a>
+          </div>
+        </article>
+
+        <!-- 3) Carte overlay (photo pleine + texte superposé) -->
+        <article class="card card--overlay">
+          <img src="https://images.unsplash.com/photo-1498654200943-1088dd4438ae?q=80&w=1200&auto=format&fit=crop" alt="Cours de paella au safran">
+          <div class="card-body">
+            <h3>Paella au safran</h3>
+            <p>Recette traditionnelle, bouillon maison et cuisson parfaite du riz.</p>
+            <a href="#" class="btn btn--secondary">Voir les sessions</a>
+          </div>
+        </article>
+
+        <!-- 4) Carte horizontale (image à gauche) -->
+        <article class="card card--horizontal">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Portrait de la cheffe Sofia">
+          <div class="card-body">
+            <h3>Cheffe Cheche</h3>
+            <p>Spécialiste cuisine ibérique & végétarienne. 120+ élèves, 4.9 ★</p>
+            <div class="list-item__meta">
+              <span class="badge badge--success">Végétarien</span>
+              <span class="badge badge--info"><i class="ph ph-map-pin icon icon-sm"></i> Marseille</span>
+            </div>
+            <div style="margin-top:.5rem;">
+              <a href="#" class="btn btn--primary">Voir le profil</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5) Carte highlight (mise en avant) -->
+        <article class="card card--highlight">
+          <h3>Pack “Menu de fête”</h3>
+          <p>Entrée + plat + dessert en 3 ateliers — techniques & dressage.</p>
+          <div class="list-item__meta">
+            <span class="badge badge--primary">Best-seller</span>
+            <span class="badge badge--warning">3 × 2h</span>
+            <strong>79€</strong>
+          </div>
+          <div style="display:flex; gap:.5rem; margin-top:.5rem;">
+            <a href="#" class="btn btn--primary">Choisir ce pack</a>
+            <a href="#" class="btn btn--outline btn--primary">Programme</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <small>&copy; Mon UI Kit – Marketplace Cuisine</small>
+  </footer>
+</body>
+</html>

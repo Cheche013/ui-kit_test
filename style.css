@@ -1,0 +1,370 @@
+/* ================================
+   0) Variables (A3 – Méditerranéenne)
+==================================*/
+:root{
+  /* Brand */
+  --primary: #9A031E;      /* Bordeaux */
+  --secondary: #F9C74F;    /* Safran */
+  --dark: #3D0A1D;         /* Aubergine */
+  --mlight: #FEC5BB;       /* Pêche rosée */
+  --light: #FFF5E6;        /* Blanc crème */
+
+  /* Feedback */
+  --warning: #F9844A;
+  --danger:  #D00000;
+  --success: #90BE6D;
+  --info:    #4D9DE0;
+
+  /* Typo */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Lato", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Rythme & UI */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+  --shadow-md: 0 6px 18px rgba(0,0,0,.08);
+  --gap-1: .5rem;
+  --gap-2: 1rem;
+  --gap-3: 1.5rem;
+  --gap-4: 2rem;
+}
+
+/* ================================
+   1) Reset minimal + layout
+==================================*/
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
+body{
+  font-family: var(--font-body);
+  color: var(--dark);
+  background: var(--light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.container{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--gap-3) var(--gap-2);
+}
+/* Espacement régulier entre sections */
+section { margin: 2rem 0; }
+
+/* Grilles utilitaires */
+.grid{ display:grid; gap: var(--gap-2); }
+.grid.cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid.cols-3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+.grid.cols-4{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+.grid.cols-5{ grid-template-columns: repeat(5, minmax(0,1fr)); }
+
+/* Helpers */
+.card{
+  background: white; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: var(--gap-3);
+}
+.card-body{ display: grid; gap: .5rem; }
+.card .btn-block{ width: 100%; text-align: center; }
+
+/* ================================
+   2) Couleurs utilitaires + swatches
+==================================*/
+/* Utilitaires couleurs */
+.primary{ background-color: var(--primary); }
+.secondary{ background-color: var(--secondary); }
+.dark{ background-color: var(--dark); }
+.mlight{ background-color: var(--mlight); }
+.light{ background-color: var(--light); }
+
+.text-primary{ color: var(--primary); }
+.text-secondary{ color: var(--secondary); }
+.text-dark{ color: var(--dark); }
+.text-info{ color: var(--info); }
+.text-success{ color: var(--success); }
+.text-warning{ color: var(--warning); }
+.text-danger{ color: var(--danger); }
+
+/* Swatches (section Couleurs) */
+.swatch{
+  display:inline-block;
+  width:120px; height:72px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: var(--gap-1);
+  position: relative;
+}
+.swatch label{
+  position:absolute; inset:auto 8px 8px 8px;
+  font-size:.8rem; color:#1d1d1d; opacity:.85;
+  background: rgba(255,255,255,.7);
+  padding: 2px 6px; border-radius: 6px;
+}
+
+/* ================================
+   3) Typographie (T1)
+==================================*/
+h1, h2, h3, h4, h5, h6{
+  font-family: var(--font-heading);
+  color: var(--dark);
+  margin: 0 0 .5em;
+  line-height: 1.2;
+}
+h1{ font-size: clamp(2rem, 4vw, 3rem); font-weight:700; }
+h2{ font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight:600; }
+h3{ font-size: 1.5rem; font-weight:600; }
+h4{ font-size: 1.25rem; font-weight:600; }
+h5{ font-size: 1.1rem; font-weight:600; letter-spacing:.2px; }
+h6{ font-size: 1rem; font-weight:600; letter-spacing:.3px; text-transform:uppercase; }
+
+p{ margin: 0 0 1em; }
+.lead{
+  font-size: 1.125rem;
+  color: #4b3e41;
+  max-width: 70ch;
+}
+blockquote{
+  margin: 1.2em 0; padding: 1em 1.2em;
+  border-left: 6px solid var(--secondary);
+  background: #fff7d8;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+ul, ol{ padding-left: 1.2em; margin: .5em 0 1em; }
+li{ margin: .25em 0; }
+
+/* ================================
+   4) Boutons (B2 chic)
+==================================*/
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: var(--radius-sm); /* 8px */
+  padding: 0.6em 1.2em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none; /* si jamais utilisé comme <a> */
+  font-size: 1rem;
+}
+/* Tailles */
+.btn-sm { padding: 0.4em 0.8em; font-size: 0.875rem; }
+.btn-lg { padding: 0.8em 1.6em; font-size: 1.125rem; }
+/* Variantes de couleur */
+.btn--primary { background: var(--primary); color: white; }
+.btn--primary:hover { background: #7d0219; box-shadow: var(--shadow-md); }
+.btn--secondary { background: var(--secondary); color: var(--dark); }
+.btn--secondary:hover { background: #e5b73d; box-shadow: var(--shadow-md); }
+.btn--success { background: var(--success); color: white; }
+.btn--success:hover { background: #6f9c53; box-shadow: var(--shadow-md); }
+.btn--danger { background: var(--danger); color: white; }
+.btn--danger:hover { background: #a30000; box-shadow: var(--shadow-md); }
+.btn--warning { background: var(--warning); color: white; }
+.btn--warning:hover { background: #e36b2d; box-shadow: var(--shadow-md); }
+.btn--info { background: var(--info); color: white; }
+.btn--info:hover { background: #397bb6; box-shadow: var(--shadow-md); }
+/* Outline */
+.btn--outline {
+  background: transparent;
+  border: 1.5px solid currentColor;
+  box-shadow: none;
+}
+.btn--outline:hover { background: rgba(0,0,0,0.05); }
+
+/* ================================
+   5) Iconographie
+==================================*/
+.icon {
+  font-size: 24px;
+  line-height: 1;
+  vertical-align: middle;
+  color: var(--dark);
+}
+.icon-dark { color: var(--dark); }
+/* Tailles */
+.icon-xs { font-size: 16px; }
+.icon-sm { font-size: 20px; }
+.icon-md { font-size: 24px; }  /* par défaut */
+.icon-lg { font-size: 32px; }
+.icon-xl { font-size: 48px; }
+/* Couleurs */
+.icon-primary { color: var(--primary); }
+.icon-secondary { color: var(--secondary); }
+.icon-success { color: var(--success); }
+.icon-danger { color: var(--danger); }
+.icon-warning { color: var(--warning); }
+.icon-info { color: var(--info); }
+
+/* ================================
+   6) Formulaires
+==================================*/
+input, select, textarea {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border: 1.5px solid var(--mlight);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: var(--font-body);
+  background: white;
+  transition: all 0.2s ease;
+  outline: none;
+}
+/* Focus */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(154, 3, 30, 0.2); /* bordeaux en halo */
+}
+/* Disabled */
+input:disabled, select:disabled, textarea:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+/* États de validation */
+.is-success { border-color: var(--success) !important; }
+.is-success:focus { box-shadow: 0 0 0 3px rgba(144, 190, 109, 0.3); }
+.is-danger  { border-color: var(--danger) !important; }
+.is-danger:focus { box-shadow: 0 0 0 3px rgba(208, 0, 0, 0.25); }
+.is-warning { border-color: var(--warning) !important; }
+.is-warning:focus { box-shadow: 0 0 0 3px rgba(249, 132, 74, 0.25); }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+}
+.form-group { margin-bottom: var(--gap-3); }
+/* Radio + Checkbox */
+input[type="radio"], input[type="checkbox"] {
+  width: auto;
+  margin-right: .5em;
+  accent-color: var(--primary); /* support moderne (Chrome/Firefox) */
+}
+
+/* ================================
+   7) List-group — base & variantes
+==================================*/
+/* Conteneur */
+.list-group{
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: white;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+/* Items */
+.list-item{
+  display: grid;
+  grid-template-columns: auto auto 1fr auto; /* media | icon | body | meta */
+  align-items: center;
+  gap: var(--gap-2);
+  padding: 0.9rem 1rem;
+  background: white;
+  transition: background .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+.list-group .list-item + .list-item{ border-top: 1px solid rgba(0,0,0,.06); }
+/* Variantes visuelles */
+.list--divided .list-item + .list-item{ border-top: 1px solid rgba(0,0,0,.1); }
+.list--inset{
+  border: none; box-shadow: none; background: transparent;
+}
+.list--inset .list-item{
+  margin: 6px 0;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+/* Densités */
+.list--comfortable .list-item{ padding: 1rem 1.1rem; }
+.list--compact     .list-item{ padding: 0.6rem 0.8rem; }
+/* États */
+.list-item.is-hoverable:hover{ background: #fff9e9; }
+.list-item:focus-within{
+  background: #fff5dc; outline: none;
+  box-shadow: inset 0 0 0 2px rgba(249,199,79,.35);
+}
+.list-item.is-active{
+  background: rgba(154,3,30,.06);
+  box-shadow: inset 0 0 0 2px rgba(154,3,30,.18);
+}
+.list-item.is-disabled{ opacity: .55; filter: grayscale(.2); cursor: not-allowed; }
+.list-item:active{ transform: translateY(0.5px); }
+/* Sous-blocs */
+.list-item__media{
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--mlight); object-fit: cover; box-shadow: var(--shadow-sm);
+}
+.list-item__icon{
+  font-size: 22px; color: var(--primary);
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+}
+.list-item__body{ min-width: 0; display: grid; gap: 2px; }
+.list-item__title{
+  font-family: var(--font-heading); font-weight: 600; color: var(--dark);
+  font-size: 1rem; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.list-item__subtitle{
+  font-size: .9rem; color: #6b5a5e;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.list-item__meta{
+  margin-left: var(--gap-2); display: inline-flex; align-items: center;
+  gap: .5rem; color: var(--dark); font-weight: 600; white-space: nowrap;
+}
+/* Badges */
+.badge{
+  display: inline-block; padding: .2rem .5rem;
+  border-radius: 999px; font-size: .75rem; font-weight: 700;
+  letter-spacing: .2px; border: 1px solid transparent;
+}
+.badge--primary{ background: rgba(154,3,30,.08); color: var(--primary); border-color: rgba(154,3,30,.18); }
+.badge--success{ background: rgba(144,190,109,.12); color: var(--success); border-color: rgba(144,190,109,.28); }
+.badge--warning{ background: rgba(249,132,74,.12); color: var(--warning); border-color: rgba(249,132,74,.28); }
+.badge--info   { background: rgba(77,157,224,.12); color: var(--info);    border-color: rgba(77,157,224,.28); }
+/* Variantes spécifiques */
+.list-item.no-media{ grid-template-columns: auto 1fr auto; }
+.list-item.no-icon { grid-template-columns: auto 1fr auto; }
+.list-item.simple  { grid-template-columns: 1fr auto; }
+.list--category .list-item{ background: #fffefa; }
+.list--category .list-item__media{ border-radius: 12px; }
+.list--category .list-item:hover{ background: #fff7d8; }
+.list--search .list-item__title{ font-weight: 700; }
+.list--search .highlight{
+  background: linear-gradient(transparent 60%, rgba(249,199,79,.5) 60%);
+  padding: 0 .1em;
+}
+/* Focus accessibilité si item focusable */
+.list-item[tabindex]:focus{
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(77,157,224,.35); /* info */
+  background: rgba(77,157,224,.06);
+}
+
+/* ================================
+   8) Cartes — images & variantes (règles ajoutées)
+==================================*/
+/* Images avec hauteur fixe (stabilité) */
+.card--with-photo img,
+.card--overlay img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+/* Carte horizontale : image colonne + contenu */
+.card--horizontal img {
+  width: 140px;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
